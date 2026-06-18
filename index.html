@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+</head>
+<body>
+
+<h2>Simple Form</h2>
+
+<form id="form">
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <div class="error"></div>
+    <br><br>
+
+    <input type="email" id="email" placeholder="Enter Email">
+    <div class="error"></div>
+    <br><br>
+
+    <button type="submit">Submit</button>
+
+</form>
+
+<script>
+const form = document.getElementById("form");
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // clear old errors
+    const errors = document.querySelectorAll(".error");
+    errors.forEach(err => err.textContent = "");
+
+    let isValid = true;
+
+    // Name check
+    if (nameInput.value.trim() === "") {
+        nameInput.nextElementSibling.textContent = "Please enter your name";
+        isValid = false;
+    }
+
+    // Email check
+    if (emailInput.value.trim() === "") {
+        emailInput.nextElementSibling.textContent = "Please enter your email";
+        isValid = false;
+    }
+
+    // Success
+    if (isValid) {
+        alert("Form Submitted Successfully!");
+        form.reset();
+    }
+});
+</script>
+
+</body>
+</html>
